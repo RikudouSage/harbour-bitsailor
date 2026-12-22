@@ -21,6 +21,7 @@ Page {
     property string password
     property string twoFaCode
     property string customServerUrl
+    property bool debugLogs: false
     property int tfaKind: BitSailorCore.KindAuthenticator
     property var tfaDialog: null
 
@@ -36,7 +37,11 @@ Page {
                     error = "";
                 }
 
-                const data = {error: error, customServerUrl: customServerUrl};
+                const data = {
+                    error: error,
+                    customServerUrl: customServerUrl,
+                    debugLogs: debugLogs
+                };
 
                 if (supportedTfaMethods !== undefined) {
                     data.twoFaFlow = true;
@@ -71,8 +76,9 @@ Page {
                     email = dialog.emailText;
                     twoFaCode = dialog.twoFaCode;
                     tfaKind = dialog.tfaKind;
+                    debugLogs = dialog.debugLogs;
 
-                    core.changeServerUrl(customServerUrl);
+                    core.changeServerUrl(customServerUrl, debugLogs);
                 });
             });
         }

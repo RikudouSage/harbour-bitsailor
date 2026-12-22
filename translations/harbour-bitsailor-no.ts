@@ -915,6 +915,14 @@ Section title for Bitwarden server settings</extracomment>
         <source>Verification code</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Enable debug mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Disable debug mode</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>MainPage</name>
