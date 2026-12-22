@@ -74,7 +74,7 @@ public:
     Q_INVOKABLE void initializeNotifications();
 
     Q_INVOKABLE void getServerUrl();
-    Q_INVOKABLE void changeServerUrl(const QString &url);
+    Q_INVOKABLE void changeServerUrl(const QString &url, bool debugLogs = false);
 
     Q_INVOKABLE void lockVault(bool sync = false);
     Q_INVOKABLE void unlockVault(const QString &password);
@@ -178,6 +178,7 @@ private:
 
 private:
     bool valid = true;
+    bool debugLogs = false;
 
     QThreadPool faviconThreadPool;
 

@@ -18,6 +18,7 @@ Dialog {
     property string clientSecretText
     property string serverUrl: defaultServerUrl
     property string customServerUrl
+    property bool debugLogs: false
     property string twoFaCode
     property bool twoFaFlow: false
     property var supportedTfaMethods: []
@@ -178,6 +179,15 @@ Dialog {
     SilicaFlickable {
         anchors.fill: parent
         contentHeight: column.height
+
+        PushUpMenu {
+            MenuItem {
+                text: page.debugLogs ? qsTr("Disable debug mode") : qsTr("Enable debug mode")
+                onClicked: {
+                    page.debugLogs = !page.debugLogs;
+                }
+            }
+        }
 
         PullDownMenu {
             MenuItem {

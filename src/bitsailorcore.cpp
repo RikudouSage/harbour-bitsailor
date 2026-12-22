@@ -158,10 +158,11 @@ void BitSailorCore::getLoginStatus()
     });
 }
 
-void BitSailorCore::changeServerUrl(const QString &url)
+void BitSailorCore::changeServerUrl(const QString &url, bool debugLogs)
 {
     QtConcurrent::run([=] {
         settings->setBaseUrl(url);
+        this->debugLogs = debugLogs;
         initialize();
         if (!valid) {
             emit serverUrlChanged(false);
@@ -946,11 +947,13 @@ void BitSailorCore::initialize(bool withNotifications)
     }
 
     bool ignoreCerts = secrets->invalidCertificatesAllowed();
+    bool debugLogs = this->debugLogs;
     auto uuid = uuidFromString(settings->deviceUuid());
     if (BitwardenNewClient(&client, NewClientOptions {
         .baseUrl = baseUrl.constData(),
         .deviceId = &uuid,
         .ignoreCerts = &ignoreCerts,
+        .debugLogs = &debugLogs,
     }) != BitwardenSuccess) {
         valid = false;
         qWarning() << "Failed initializing client: " << getLastError();
